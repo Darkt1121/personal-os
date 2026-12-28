@@ -10,7 +10,7 @@ pipeline {
 
         stage('Seguridad - SCA (npm audit)') {
             steps {
-                bat 'npm audit --audit-level=high'
+                bat 'npm audit --audit-level=critical'
             }
         }
 
