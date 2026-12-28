@@ -8,6 +8,13 @@ pipeline {
             }
         }
 
+        stage('Generar SBOM (CycloneDX)') {
+            steps {
+                bat 'npx --yes @cyclonedx/cyclonedx-npm --output-file sbom.json'
+                archiveArtifacts artifacts: 'sbom.json', fingerprint: true
+            }
+        }
+
         stage('Seguridad - SCA (npm audit)') {
             steps {
                 bat 'npm audit --audit-level=critical'
