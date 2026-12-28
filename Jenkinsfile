@@ -2,21 +2,27 @@ pipeline {
     agent any
 
     stages {
-        stage('Descargar codigo') {
+        stage('Instalar dependencias') {
             steps {
-                checkout scm
+                bat 'npm ci'
             }
         }
 
-        stage('Ver archivos del repo') {
+        stage('Seguridad - SCA (npm audit)') {
             steps {
-                bat 'dir'
+                bat 'npm audit --audit-level=high'
             }
         }
 
-        stage('Prueba basica') {
+        stage('Revisar codigo (Lint)') {
             steps {
-                bat 'echo Pipeline funcionando correctamente'
+                bat 'npm run lint'
+            }
+        }
+
+        stage('Compilar proyecto (Build)') {
+            steps {
+                bat 'npm run build'
             }
         }
     }
